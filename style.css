@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Design Tokens (Colors, Spacing, Typography, Borders)
+   ========================================================================== */
+:root {
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --border-color: #111111;
+  --border-subtle: #e5e7eb;
+  --error-color: #dc2626;
+  --error-bg: #fef2f2;
+  --success-color: #15803d;
+  --success-bg: #f0fdf4;
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --transition-fast: 0.18s ease;
+}
+
+/* ==========================================================================
+   Base Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Page Layout & Whitespace
+   ========================================================================== */
+.page-wrapper {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 40px;
+  background-color: var(--bg-page);
+}
+
+.auth-layout {
+  width: 100%;
+  max-width: 1040px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  position: relative;
+}
+
+/* ==========================================================================
+   Character Illustration (Lower-Left, Looking Toward the Form)
+   ========================================================================== */
+.character-wrapper {
+  align-self: flex-end;
+  flex: 0 0 340px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+  margin-bottom: -24px;
+}
+
+.character-img {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+/* ==========================================================================
+   Login Card
+   ========================================================================== */
+.login-card {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--bg-card);
+  border: none;
+  padding: 24px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card Header & Visual Hierarchy */
+.card-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.card-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Status Banner (Success / Info Feedback)
+   ========================================================================== */
+.form-status {
+  padding: 9px 12px;
+  border-radius: var(--radius-input);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+  border: 1.5px solid transparent;
+}
+
+.form-status.is-success {
+  background-color: var(--success-bg);
+  color: var(--success-color);
+  border-color: #bbf7d0;
+}
+
+.form-status.is-info {
+  background-color: #f3f4f6;
+  color: var(--text-primary);
+  border-color: #d1d5db;
+}
+
+/* ==========================================================================
+   Form Elements & Spacing
+   ========================================================================== */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.forgot-link {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.forgot-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus {
+  border-color: var(--border-color);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+.form-input.has-toggle {
+  padding-right: 64px;
+}
+
+/* Invalid input state */
+.form-input.is-invalid {
+  border-color: var(--error-color);
+  background-color: var(--error-bg);
+}
+
+.form-input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* Show / Hide Password Button */
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+  background-color: #f3f4f6;
+}
+
+/* Inline Error Message */
+.error-message {
+  font-size: 0.8125rem;
+  color: var(--error-color);
+  min-height: 18px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-input);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+/* Primary Login Button */
+.btn-primary {
+  margin-top: 4px;
+  background-color: var(--text-primary);
+  color: #ffffff;
+  border: 1.5px solid var(--text-primary);
+}
+
+.btn-primary:hover {
+  background-color: #27272a;
+}
+
+/* Social Login Buttons */
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-social {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-subtle);
+}
+
+.btn-social:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Divider
+   ========================================================================== */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 16px 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.divider span {
+  padding: 0 12px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.card-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.signup-link {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 900px) {
+  .auth-layout {
+    gap: 24px;
+  }
+
+  .character-wrapper {
+    flex: 0 0 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-wrapper {
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    overflow: visible;
+    padding: 24px 16px;
+  }
+
+  .auth-layout {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .character-wrapper {
+    align-self: center;
+    flex: none;
+    width: 180px;
+    margin-bottom: 0;
+  }
+
+  .login-card {
+    max-width: 100%;
+    padding: 16px 8px;
+  }
+}
